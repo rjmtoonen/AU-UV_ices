@@ -17,6 +17,19 @@ from matplotlib.legend import _get_legend_handles_labels as get_handles
 import scipy.constants as constants
 from scipy.optimize import curve_fit
 
+import os
+
+### Using this method for loading 'au-uv.plstyle' you will be able use the style in other directories then AU_UV_ices_main
+# 1. Get the absolute path to the directory where specTools.py is (the Tools folder)
+current_dir = os.path.dirname(__file__)
+
+# 2. Go up one level to the AU_UV_ices_main folder
+parent_dir = os.path.dirname(current_dir)
+
+# 3. Create the full path to the style file
+style_path = os.path.join(parent_dir, 'au-uv.mplstyle')
+
+
 
 def scattering(wl, m, k):
     """
@@ -95,6 +108,9 @@ def lighten_color(color, amount=0.5):
     except:
         c = color
     c = colorsys.rgb_to_hls(*mc.to_rgb(c))
+    # if the color is black the next function will make sure it stays black and won't turn negative
+    if c[1] == 0:
+        amount = 1
     return colorsys.hls_to_rgb(c[0], 1 - amount * (1 - c[1]), c[2])
 
 class SingleScan:
@@ -1185,7 +1201,7 @@ def plot_fit(spec, xlim=None, ylim=None, plot_peaks=False,
     ylim : (tuple) the y limits of the graph. This should be a tuple
            containing two float values, in absorbance units.
     """
-    plt.style.use('./au-uv.mplstyle')
+    plt.style.use(style_path)
     
     # make sure the passed spectrum has been fit
     if spec.peaks is None:
@@ -1294,7 +1310,7 @@ def plot_scans(scans, xaxis, yaxis, xlim=None, ylim=None, figsize=(8, 4.5),
     """
     Takes any number of scans and plots whatever is relevant.
     """
-    plt.style.use('./au-uv.mplstyle')
+    plt.style.use(style_path)
 
     if ax is None:
         fig, ax = plt.subplots(1, 1)
@@ -1352,7 +1368,7 @@ def plot_absorbance(spectra, xlim=None, ylim=None, peaks=None, plot_fit=False,
     ylim : (tuple) the y limits of the graph. This should be a tuple
            containing two float values, in absorbance units.
     """
-    plt.style.use('./au-uv.mplstyle')
+    plt.style.use(style_path)
     
     if ax1 is None:
         fig, ax1 = plt.subplots(1, 1)
